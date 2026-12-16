@@ -1,5 +1,30 @@
 # better-auth
 
+## 1.7.31
+
+### Patch Changes
+
+- [#13182](https://github.com/better-auth/better-auth/pull/13182) [`9ec7f6c`](https://github.com/better-auth/better-auth/commit/9ec7f6cf1b7e6f4b0990fc3ce2fe725bc733e5b5) Thanks [@bytaesu](https://github.com/bytaesu)! - Requests authenticated by an API key with `enableSessionForAPIKeys` no longer receive session cookies or a stored session. Before, `/update-user`, email verification and two-factor enrollment answered such a request with `session_token` and `session_data` cookies, which kept working after the key was deleted.
+
+- [#13358](https://github.com/better-auth/better-auth/pull/13358) [`648f2e1`](https://github.com/better-auth/better-auth/commit/648f2e157d0ed955e756354ba054ae8e52e4d89d) Thanks [@gustavovalverde](https://github.com/gustavovalverde)! - The browser client now reads `navigator.onLine` again when it mounts after every client unmounted, so connectivity changes made while nothing was mounted are no longer missed. Before, a client remounted after going offline could keep refetching the session as if online, and a client remounted after coming back online could skip refetches. Mounting does not trigger a session fetch, and runtimes without `navigator.onLine` keep the last known state.
+
+- [#13182](https://github.com/better-auth/better-auth/pull/13182) [`9ec7f6c`](https://github.com/better-auth/better-auth/commit/9ec7f6cf1b7e6f4b0990fc3ce2fe725bc733e5b5) Thanks [@bytaesu](https://github.com/bytaesu)! - The compact cookie cache is now read only when its text is exactly what the server signed.
+
+- [#13136](https://github.com/better-auth/better-auth/pull/13136) [`cc5e5c3`](https://github.com/better-auth/better-auth/commit/cc5e5c372ebb501be612e39dec0da8703a300e38) Thanks [@bytaesu](https://github.com/bytaesu)! - `password.hash` from `auth.$context` no longer throws "No auth context found" outside a request when `haveIBeenPwned` is enabled, such as in a seed or migration script. Those passwords are hashed without a breach check, the same as on any path the plugin does not check.
+
+- [#13145](https://github.com/better-auth/better-auth/pull/13145) [`6bb25a5`](https://github.com/better-auth/better-auth/commit/6bb25a5764be15d72e1973e6cd284818e08005e9) Thanks [@bytaesu](https://github.com/bytaesu)! - The JWT plugin now generates new `RS256` and `PS256` keys with a 3072-bit modulus instead of 2048-bit. Existing keys are unchanged, and `keyPairConfig.modulusLength` still sets the size.
+
+- [#12866](https://github.com/better-auth/better-auth/pull/12866) [`7c909b2`](https://github.com/better-auth/better-auth/commit/7c909b2001d35b5bfe8f920c95c6c08e980f6ab8) Thanks [@umeraamir69](https://github.com/umeraamir69)! - Fixed a server memory leak where each Vue SSR render that called `useSession()`, `useSession(useFetch)` or a plugin hook on a shared auth client left a store listener behind. Long-running Nuxt servers no longer grow with every page render.
+
+- Updated dependencies [[`75bfb5e`](https://github.com/better-auth/better-auth/commit/75bfb5e4397c20bb3a0da46f3e24cc4a8b31c1be)]:
+  - @better-auth/core@1.7.31
+  - @better-auth/drizzle-adapter@1.7.31
+  - @better-auth/kysely-adapter@1.7.31
+  - @better-auth/memory-adapter@1.7.31
+  - @better-auth/mongo-adapter@1.7.31
+  - @better-auth/prisma-adapter@1.7.31
+  - @better-auth/telemetry@1.7.31
+
 ## 1.7.30
 
 ### Patch Changes
